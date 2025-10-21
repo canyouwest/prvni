@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Centered Chrome Logo</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cal+Sans:opsz,wght@8..144,400&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ...existing content... -->
+  <main class="center-wrap" role="main">
+    <div class="score-ui" role="status" aria-live="polite">
+      <span class="score-label">Score</span>
+      <span class="score-value">0</span>
+    </div>
+    <!-- new colored brand text (non-interactive, h1-scale) -->
+    <h1 class="brand-scale" aria-hidden="true" role="presentation">
+      <span class="g1">G</span><span class="g2">l</span><span class="g3">o</span><span class="g4">o</span><span class="g5">g</span><span class="g6">l</span><span class="g7">e</span>
+    </h1>
+
+    <!-- new top-right h1-scale button UI -->
+    <h1 id="angry-btn" class="angry-btn" role="button" aria-pressed="false" aria-disabled="true">
+      Angry Grandma <span class="grandma-count" aria-hidden="true">×0</span>
+    </h1>
+    <!-- add visible price under the button -->
+    <div id="angry-price" class="grandma-price" aria-hidden="true">25 Glooglos</div>
+
+    <!-- h1 used for scale control; intentionally contains no text -->
+    <h1 class="logo-scale" aria-hidden="true">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Google_Chrome_icon_%282011%29.png" alt="Google Chrome logo" id="chrome-logo" />
+    </h1>
+    
+    <!-- container for live grandma sprites -->
+    <div id="grandma-layer" aria-hidden="true"></div>
+  </main>
+  <!-- background music (auto-start/resume handled in JS) -->
+  <audio id="lofi-audio" src="lofi.mp3" loop preload="auto" aria-hidden="true"></audio>
+  <!-- ...existing content... -->
+  <script src="js/main.js"></script>
+</body>
+</html>

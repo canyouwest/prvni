@@ -1,0 +1,231 @@
+/* ...existing styles... */
+:root{
+  --bg: #ffffff;
+  --text: #111;
+}
+
+/* Page reset / layout */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: "Cal Sans", "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow: hidden; /* prevent page scrolling */
+}
+
+/* Centering container */
+.center-wrap{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position: relative;
+}
+
+/* Use h1 as scalable wrapper — no text inside per request.
+   The size of the image is controlled by the h1's font-size (em units).
+   Change --scale to adjust overall size. */
+.logo-scale{
+  --scale: 3; /* changed from 6 to 3 to make the logo smaller */
+  font-size: calc(var(--scale) * 1rem);
+  line-height:1;
+  margin:0;
+  display:inline-block;
+}
+
+.logo-scale img{
+  display:block;
+  width: 4.5em; /* relative to the h1 font-size */
+  height: auto;
+  max-width: 90vw;
+  max-height: 90vh;
+  image-rendering: -webkit-optimize-contrast;
+  /* no transform/animation per request */
+  cursor: pointer; /* show clickable affordance */
+  transition: transform 120ms ease, filter 120ms ease; /* added transition for click feedback */
+}
+
+/* pressed state: visually lowers the logo slightly */
+.logo-scale img.pressed{
+  transform: translateY(6px) scale(0.98);
+  filter: brightness(0.98);
+}
+
+/* ...existing styles... */
+#grandma-layer{
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* layer itself doesn't block main UI; children can enable pointer-events */
+  z-index: 5;
+}
+
+/* individual grandma sprite */
+.grandma-sprite{
+  position: absolute;
+  width: 3.2rem;
+  height: auto;
+  pointer-events: auto;
+  touch-action: none; /* enable pointer dragging without browser gestures */
+  user-select: none;
+  cursor: grab;
+  transform: translate(-50%,-50%);
+  transition: box-shadow 120ms ease, transform 120ms ease;
+}
+/* add squeeze animation */
+.grandma-sprite.squeeze{
+  animation: grandma-squeeze 220ms ease;
+  transform-origin: center;
+}
+@keyframes grandma-squeeze{
+  0%   { transform: translate(-50%,-50%) scale(1,1); }
+  40%  { transform: translate(-50%,-50%) scale(1.06,0.88); }
+  70%  { transform: translate(-50%,-50%) scale(0.98,1.04); }
+  100% { transform: translate(-50%,-50%) scale(1,1); }
+}
+.grandma-sprite:active{ cursor: grabbing; }
+/* small focus ring for accessibility when keyboard-moving is implemented later */
+.grandma-sprite:focus{ outline: 3px solid rgba(0,0,0,0.12); }
+
+/* ...existing styles... */
+.angry-btn{
+  --scale: 1.1;
+  position: absolute;
+  top: 4%;
+  right: 4%;
+  transform: translateZ(0);
+  font-size: calc(var(--scale) * 1rem);
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  background: #0b63f6; /* blue button background */
+  color: #fff;
+  border-radius: 8px;
+  border: 2px solid #000; /* added solid black border */
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(11,99,246,0.18);
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  display: inline-block;
+  transition: opacity 140ms ease, transform 120ms ease, filter 120ms ease;
+  outline: none;
+}
+/* provide a visible focus ring that complements the black border */
+.angry-btn:focus{
+  box-shadow: 0 0 0 4px rgba(0,0,0,0.12), 0 8px 20px rgba(10,82,201,0.12);
+  border-color: #000;
+}
+/* ...existing styles... */
+/* price text under the button */
+.grandma-price{
+  position: absolute;
+  top: calc(4% + 2.6rem); /* place below the button */
+  right: 4%;
+  transform: translateY(6px);
+  font-size: 0.95rem;
+  color: #2337C6;
+  background: transparent;
+  font-weight: 700;
+  pointer-events: none;
+  user-select: none;
+}
+/* ...existing styles... */
+/* visible count to the right of Angry Grandma */
+.grandma-count{
+  margin-left: 0.6rem;
+  font-weight: 700;
+  opacity: 0.95;
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+/* ...existing styles... */
+/* disabled state when user can't afford the purchase */
+.angry-btn.disabled{
+  opacity: 0.55;
+  filter: grayscale(60%);
+  pointer-events: none; /* enforce non-clickable */
+  box-shadow: none;
+  transform: translateY(0);
+}
+/* ...existing styles... */
+.angry-btn.active{
+  background: #0a52c9;
+  box-shadow: 0 8px 20px rgba(10,82,201,0.2);
+  cursor: pointer;
+  pointer-events: auto;
+}
+/* ...existing styles... */
+/* ...existing styles... */
+.brand-scale{
+  --scale: 2.5; /* increased from 1.1 to make the brand text bigger */
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: calc(var(--scale) * 1rem);
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+/* Google-like colors applied per-letter; keep text non-moving and centered */
+.brand-scale .g1{ color: #4285F4 } /* G - blue */
+.brand-scale .g2{ color: #EA4335 } /* l - red */
+.brand-scale .g3{ color: #FBBC05 } /* o - yellow */
+.brand-scale .g4{ color: #4285F4 } /* o - blue */
+.brand-scale .g5{ color: #34A853 } /* g - green */
+.brand-scale .g6{ color: #EA4335 } /* l - red */
+.brand-scale .g7{ color: #EA4335 } /* e - red (approx) */
+/* ...existing styles... */
+.score-ui{
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  transform: translateX(-50%);
+  background: #2337C6;
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  gap: 0.8rem;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(35,55,198,0.18);
+  pointer-events: none;
+}
+.score-label{font-size:1rem; opacity:0.95}
+.score-value{font-family: "Space Mono", "Cal Sans", "Noto Sans", monospace; font-size:1.4rem}
+
+/* falling chrome logo generated on grandma ticks */
+.falling-logo{
+  position: absolute;
+  top: -6vh;
+  width: 2.2rem;
+  height: 2.2rem;
+  pointer-events: none;
+  opacity: 0.95;
+  transform-origin: center;
+  animation: fall-rotate 3500ms linear forwards; /* slowed from 2600ms to 3500ms */
+  z-index: 0; /* behind main UI */
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12));
+}
+/* subtle fall + spin + fade */
+@keyframes fall-rotate{
+  0%{ transform: translateY(0) rotate(0deg); opacity: 1; }
+  80%{ opacity: 1; }
+  100%{ transform: translateY(120vh) rotate(420deg); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .score-ui{ transform: translateX(-50%); padding: 0.45rem 0.7rem; font-size: 0.85rem; }
+  .score-value{ font-size: 1.05rem; }
+  .angry-btn{ top: 3%; right: 3%; font-size: 0.9rem; padding: 0.4rem 0.6rem; border-radius:6px; }
+  .grandma-price{ top: calc(3% + 2.2rem); right: 3%; font-size: 0.8rem; transform: translateY(4px); }
+  .brand-scale{ --scale: 1.2; top: 26%; font-size: calc(var(--scale) * 1rem); }
+  .logo-scale{ --scale: 2.2; } /* slightly reduce main logo wrapper on phones */
+  .grandma-sprite{ width: 2.6rem; }
+}
